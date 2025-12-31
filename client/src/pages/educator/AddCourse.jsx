@@ -7,6 +7,7 @@ const AddCourse = () => {
   const quillRef = useRef(null);
   const editorRef = useRef(null);
   const [courseTitle, setCourseTitle] = useState("");
+  const [courseDescription, setCourseDescription] = useState("");
   const [coursePrice, setCoursePrice] = useState(0);
   const [discount, setDiscount] = useState(0);
   const [image, setImage] = useState(null);
@@ -19,6 +20,22 @@ const AddCourse = () => {
     lectureUrl: "",
     isPreviewFree: false,
   });
+
+  const addCourse = async () => {
+    // Logic to add course
+
+    const courseData = {
+      courseTitle,
+      courseDescription,
+      coursePrice,
+      discount,
+      image,
+      chapters,
+    };
+
+    console.log("Adding course...");
+  };
+
   const handleChapter = (action, chapterId) => {
     if (action === "add") {
       const title = prompt("Enter Chapter Name:");
@@ -119,7 +136,15 @@ const AddCourse = () => {
         </div>
         <div className="flex flex-col gap-1">
           <p>Course Description</p>
-          <div ref={editorRef}></div>
+          {/* <div ref={editorRef}></div> */}
+          <input
+            onChange={(e) => setCourseDescription(e.target.value)}
+            value={courseDescription}
+            type="text"
+            placeholder="Type here"
+            className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500"
+            required
+          />
         </div>
         <div className="flex items-center justify-between flex-wrap">
           <div className="flex flex-col gap-1">
@@ -156,7 +181,7 @@ const AddCourse = () => {
             </label>
           </div>
         </div>
-        <div className="flex flex-col gap-1">
+        {/* <div className="flex flex-col gap-1">
           <p>Discount %</p>
           <input
             onChange={(e) => setDiscount(e.target.value)}
@@ -168,7 +193,7 @@ const AddCourse = () => {
             className="outline-none md:py-2.5 py-2 w-28 px-3 rounded border border-gray-500"
             required
           />
-        </div>
+        </div> */}
         {/* Adding chapters and lectures */}
         <div>
           {chapters.map((chapter, chapterIndex) => (
@@ -328,8 +353,9 @@ const AddCourse = () => {
         <button
           type="submit"
           className="bg-black text-white w-max py-2.5 px-8 rounded my-4"
+          onClick={addCourse}
         >
-          ADD
+          ADD COURSE
         </button>
       </form>
     </div>
