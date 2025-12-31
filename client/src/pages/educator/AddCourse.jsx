@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import uniqid from "uniqid";
 import Quill from "quill";
 import { assets } from "../../assets/assets";
-
+import { FaDove } from "react-icons/fa";
 const AddCourse = () => {
   const quillRef = useRef(null);
   const editorRef = useRef(null);
